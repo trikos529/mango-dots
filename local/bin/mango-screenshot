@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# mango-screenshot — Windows-style screenshots for MangoWM (Wayland)
+#
+# Usage:
+#   mango-screenshot [region|full|window|output] [--no-edit] [--no-clip]
+#
+#   region  (default) select an area, copy to clipboard, open swappy to annotate
+#   full              whole desktop (all monitors) -> clipboard
+#   window            focused window -> clipboard
+#   output            focused monitor -> clipboard
+#
+# Every capture is saved to ~/Pictures/Screenshots.
+
+set -uo pipefail
+
+DIR="${SCREENSHOT_DIR:-$HOME/Pictures/Screenshots}"
+EDIT=1
+CLIP=1
+MODE=""
+STAMP="$(date +%Y-%m-%d_%H-%M-%S)"
+FILE="$DIR/Screenshot_$STAMP.png"
+
+for arg in "$@"; do
+    case "$arg" in
+        region|full|window|output) MODE="$arg" ;;
+        --no-edit) EDIT=0 ;;
+        --no-clip) CLIP=0 ;;
+        -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) echo "mango-screenshot: unknown argument '$arg'" >&2; exit 2 ;;
+    esac
+done
+MODE="${MODE:-region}"
+
+mkdir -p "$DIR" || exit 1
+
+# Only one screenshot at a time (slurp grabs the pointer, swappy stays open).
+exec 9>"/tmp/mango-screenshot.lock"
+flock -n 9 || { notify-send -a Screenshot "Screenshot" "Already in progress"; exit 0; }
+
+notify() { # $1 = icon (file path or icon name), $2 = summary, $3 = body
+    command -v notify-send >/dev/null 2>&1 && notify-send -a Screenshot -i "$1" "$2" "$3"
+}
+
+fail() {
+    notify dialog-error "Screenshot failed" "${1:-Could not capture the screen}"
+    exit 1
+}
+
+capture() { # $1 = grim geometry expression (optional)
+    if [ -n "${1:-}" ]; then
+        grim -g "$1" "$FILE"
+    else
+        grim "$FILE"
+    fi
+}
+
+case "$MODE" in
+    region)
+        command -v slurp >/dev/null || fail "slurp is not installed"
+        GEOM="$(slurp -b 1a1b26aa -c ff9e64ff -w 2 -d)" || exit 0
+        [ -n "$GEOM" ] || exit 0
+        capture "$GEOM" || fail
+        ;;
+    full)
+        capture || fail
+        ;;
+    window)
+        command -v jq >/dev/null || fail "jq is not installed"
+        GEO="$(mmsg get focusing-client 2>/dev/null \
+            | jq -r 'if .error then empty else "\(.x),\(.y) \(.width)x\(.height)" end')"
+        [ -n "$GEO" ] || { notify dialog-information "Screenshot" "No focused window"; exit 0; }
+        capture "$GEO" || fail
+        ;;
+    output)
+        command -v jq >/dev/null || fail "jq is not installed"
+        MON="$(mmsg get cursorpos 2>/dev/null | jq -r '.monitor // empty')"
+        [ -n "$MON" ] || fail "Could not detect the focused monitor"
+        grim -o "$MON" "$FILE" || fail
+        ;;
+esac
+
+[ -s "$FILE" ] || fail "The screenshot file is empty"
+
+# Clipboard first, so the snip is pasteable even if the editor is closed.
+if [ "$CLIP" = 1 ] && command -v wl-copy >/dev/null 2>&1; then
+    wl-copy --type image/png < "$FILE" 9>&-
+fi
+
+if [ "$MODE" = region ] && [ "$EDIT" = 1 ]; then
+    if command -v swappy >/dev/null 2>&1; then
+        swappy -f "$FILE" -o "$FILE" >/dev/null 2>&1 9>&-
+        # User may have annotated; refresh the clipboard with the result.
+        if [ "$CLIP" = 1 ] && [ -s "$FILE" ] && command -v wl-copy >/dev/null 2>&1; then
+            wl-copy --type image/png < "$FILE" 9>&-
+        fi
+    fi
+fi
+
+notify "$FILE" "Screenshot saved" "$(basename "$FILE")"

@@ -1,0 +1,21 @@
+/**
+ * emoji.rasi — compact Raycast-style picker for the emoji list.
+ */
+
+@theme "raycast"
+
+window {
+    width:  500px;
+}
+
+listview {
+    lines: 10;
+}
+
+element {
+    padding: 6px 8px;
+}
+
+entry {
+    placeholder: "  Search emoji…";
+}

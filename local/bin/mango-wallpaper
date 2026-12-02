@@ -1,0 +1,38 @@
+#!/bin/sh
+# Set the wallpaper on MangoWM (Wayland) using swaybg.
+#
+# Usage:
+#   mango-wallpaper            pick an image from ~/Pictures/Wallpapers with rofi
+#   mango-wallpaper --random   pick a random image from that folder
+#   mango-wallpaper <image>    set a specific image
+#
+# Override the folder with: MANGO_WALLPAPER_DIR=/path/to/walls
+
+dir="${MANGO_WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}"
+
+list_walls() {
+    find "$dir" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \
+           -o -iname '*.webp' -o -iname '*.bmp' \) 2>/dev/null | sort
+}
+
+case "$1" in
+    --random)
+        img="$(list_walls | shuf -n 1)"
+        ;;
+    "")
+        name="$(list_walls | while IFS= read -r f; do basename "$f"; done \
+            | rofi -dmenu -i -p "Wallpaper" \
+                -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/dmenu.rasi")"
+        [ -n "$name" ] && img="$dir/$name"
+        ;;
+    *)
+        img="$1"
+        ;;
+esac
+
+[ -n "$img" ] && [ -f "$img" ] || exit 0
+
+# Replace any running swaybg instance with the new image.
+pkill -x swaybg 2>/dev/null
+setsid swaybg -i "$img" -m fill >/dev/null 2>&1 &

@@ -1,0 +1,23 @@
+/**
+ * dmenu.rasi — rofi dmenu variant of the Raycast theme.
+ * Keeps the prompt label (used by the wallpaper and emoji pickers).
+ */
+
+@theme "raycast"
+
+window {
+    width: 520px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @rai-accent;
+    padding:    0 6px 0 0;
+}
+
+entry {
+    placeholder: "Type to filter…";
+}

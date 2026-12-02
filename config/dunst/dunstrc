@@ -1,0 +1,33 @@
+[global]
+    font = JetBrainsMono Nerd Font 10
+    geometry = "300x5-30+20"
+    offset = 10x50
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    min_icon_size = 32
+    max_icon_size = 64
+    transparency = 10
+    corner_radius = 8
+    separator_height = 2
+    padding = 8
+    horizontal_padding = 8
+    frame_width = 2
+    frame_color = "#40e0d0"
+    sort = yes
+    idle_threshold = 120
+    show_indicators = yes
+
+[urgency_low]
+    background = "#0f111c"
+    foreground = "#c8d0e0"
+    timeout = 5
+
+[urgency_normal]
+    background = "#0f111c"
+    foreground = "#c8d0e0"
+    timeout = 10
+
+[urgency_critical]
+    background = "#0f111c"
+    foreground = "#ff4444"
+    timeout = 0

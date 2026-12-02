@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# mango-emoji — Windows-style emoji picker for MangoWM (Wayland).
+#
+# Opens a Raycast-style rofi list of every fully-qualified Unicode emoji,
+# filters by name, and copies the chosen emoji to the clipboard.
+#
+# Usage: mango-emoji [query]
+
+set -uo pipefail
+
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}/mango-emoji/emoji.tsv"
+THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/emoji.rasi"
+NOTIFY_APP="Emoji"
+
+if [ ! -f "$DATA" ]; then
+    # Fallback for running straight from a cloned repo.
+    DATA="$(cd "$(dirname "$0")/../share/mango-emoji" 2>/dev/null && pwd)/emoji.tsv"
+fi
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send -a "$NOTIFY_APP" -i face-smile "$1" "$2"
+}
+
+if [ ! -f "$DATA" ]; then
+    notify "Emoji" "emoji.tsv not found — run install.sh"
+    exit 1
+fi
+
+rofi_args=(-dmenu -i -no-custom -p "Emoji")
+[ -f "$THEME" ] && rofi_args+=(-theme "$THEME")
+[ "$#" -gt 0 ] && rofi_args+=(-filter "$*")
+
+selection="$(
+    awk -F'\t' '{ printf "%s  %s\n", $1, $2 }' "$DATA" |
+        rofi "${rofi_args[@]}"
+)" || exit 0
+
+[ -n "$selection" ] || exit 0
+
+emoji="$(printf '%s\n' "$selection" | awk '{ print $1 }')"
+name="$(printf '%s\n' "$selection" | sed 's/^[^ ]*  //')"
+
+printf '%s' "$emoji" | wl-copy
+notify "Copied $emoji" "$name"

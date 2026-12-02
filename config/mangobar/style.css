@@ -1,0 +1,63 @@
+#workspaces {
+  border-color: #7aa2f7; /* Tokyo Night Blue */
+  background: rgba(26, 27, 38, 0.76); /* Tokyo Night Base with transparency */
+}
+
+#workspaces button {
+  background: none;
+  color: #a9b1d6; /* Tokyo Night Foreground */
+}
+
+#workspaces button.hidden {
+  color: #565f89; /* Tokyo Night Muted */
+  background-color: transparent;
+}
+
+#workspaces button.visible {
+  color: #c0caf5; /* Tokyo Night Bright Foreground */
+}
+
+#workspaces button:hover {
+  color: #bb9af7; /* Tokyo Night Purple */
+}
+
+#workspaces button.active {
+  background-color: #7aa2f7; /* Tokyo Night Blue */
+  color: #1a1b26; /* Tokyo Night Base */
+}
+
+#workspaces button.urgent {
+  background-color: #f7768e; /* Tokyo Night Red */
+  color: #1a1b26;
+}
+
+#workspaces button.overview {
+  background-color: #bb9af7; /* Tokyo Night Purple */
+  color: #1a1b26;
+}
+
+#window {
+  background-color: #bb9af7; /* Tokyo Night Purple */
+  color: #1a1b26;
+}
+
+window#waybar.empty #window {
+  background: none;
+  margin: 0px;
+  padding: 0px;
+}
+
+#layout {
+  background-color: #bb9af7;
+  color: #1a1b26;
+}
+
+#language {
+  background-color: #bb9af7;
+  color: #1a1b26;
+}
+
+#keymode {
+  background-color: #bb9af7;
+  color: #1a1b26;
+}

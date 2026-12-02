@@ -1,0 +1,125 @@
+/* ~/.config/waybar/style.css */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+/* Main bar background - Tokyo Night base */
+window#waybar {
+    background-color: #1a1b26;
+    color: #c0caf5;
+}
+
+/* General module styling for rounded pills */
+#workspaces,
+#window,
+#layout,
+#language,
+#keymode,
+#clock,
+#pulseaudio,
+#custom-power {
+    padding: 0 12px;
+    margin: 4px 4px;
+    border-radius: 12px;
+    background-color: #24283b; /* Slightly lighter than base for contrast */
+}
+
+/* --- Your Custom Snippet (Tokyo Night Adapted) --- */
+#workspaces {
+    border: 1px solid #7aa2f7; /* Tokyo Night Blue border */
+    background: rgba(26, 27, 38, 0.76); /* Tokyo Night Base with transparency */
+}
+
+#workspaces button {
+    background: none;
+    color: #a9b1d6; /* Tokyo Night Foreground */
+    padding: 0 5px;
+}
+
+#workspaces button.hidden {
+    color: #565f89; /* Tokyo Night Muted */
+    background-color: transparent;
+}
+
+#workspaces button.visible {
+    color: #c0caf5; /* Tokyo Night Bright Foreground */
+}
+
+#workspaces button:hover {
+    color: #bb9af7; /* Tokyo Night Purple */
+}
+
+#workspaces button.active {
+    background-color: #7aa2f7; /* Tokyo Night Blue */
+    color: #1a1b26; /* Tokyo Night Base */
+    border-radius: 8px;
+}
+
+#workspaces button.urgent {
+    background-color: #f7768e; /* Tokyo Night Red */
+    color: #1a1b26; /* Tokyo Night Base */
+}
+
+#workspaces button.overview {
+    background-color: #bb9af7; /* Tokyo Night Purple */
+    color: #1a1b26; /* Tokyo Night Base */
+}
+
+#window {
+    background-color: #bb9af7; /* Tokyo Night Purple */
+    color: #1a1b26; /* Tokyo Night Base */
+}
+
+window#waybar.empty #window {
+    background: none;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+}
+
+#layout {
+    background-color: #bb9af7; /* Tokyo Night Purple */
+    color: #1a1b26; /* Tokyo Night Base */
+}
+
+#language {
+    background-color: #bb9af7; /* Tokyo Night Purple */
+    color: #1a1b26; /* Tokyo Night Base */
+}
+
+#keymode {
+    background-color: #bb9af7; /* Tokyo Night Purple */
+    color: #1a1b26; /* Tokyo Night Base */
+}
+/* --- End of Custom Snippet --- */
+
+/* Clock */
+#clock {
+    color: #c0caf5;
+    font-weight: bold;
+}
+
+/* Volume */
+#pulseaudio {
+    color: #9ece6a; /* Tokyo Night Green */
+}
+
+#pulseaudio.muted {
+    color: #f7768e; /* Tokyo Night Red */
+}
+
+/* Power Button */
+#custom-power {
+    color: #f7768e; /* Tokyo Night Red */
+    font-size: 16px;
+    padding: 0 10px;
+    margin-right: 8px;
+}
+
+#custom-power:hover {
+    background-color: #414868; /* Tokyo Night Overlay */
+}
