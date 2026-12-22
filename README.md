@@ -32,6 +32,7 @@ emoji picker.
 |---|---|
 | `Super+Return` / `Super+T` | Terminal (kitty) |
 | `Super+R` / `Super+Space` | Launcher (rofi) |
+| `Super+E` | File manager (Orbit) |
 | `Super+Period` | Emoji picker → clipboard |
 | `Super+Shift+S` | Snip a region → clipboard → annotate in `swappy` |
 | `Print` | Whole desktop → clipboard |
@@ -48,6 +49,11 @@ emoji picker.
 
 Screenshots land in `~/Pictures/Screenshots/` and are copied to the clipboard
 before the editor opens, so `Ctrl+V` works immediately.
+
+## Keyboard layouts
+
+English (US) and Greek (`gr`) are enabled via `xkb_rules_layout=us,gr` in
+`config/mango/config.conf`; toggle with **Alt+Shift** (`grp:alt_shift_toggle`).
 
 ## Install
 
@@ -80,6 +86,9 @@ sudo pacman -S --needed mangowm waybar rofi kitty dunst \
 ```
 
 Optional: `mangobar-git` (AUR) if you want to use `config/mangobar` instead of waybar.
+
+The `Super+E` binding launches Orbit at `~/.local/bin/orbit`; install Orbit
+separately (its installer also registers it as the default folder handler).
 
 The rofi theme targets **rofi 2.x** (`@theme` syntax). Tested with rofi 2.1.2.
 Emoji render in colour through Noto Color Emoji + JetBrainsMono Nerd Font.
