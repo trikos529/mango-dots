@@ -80,6 +80,9 @@ msg "Done. Apply the changes with:"
 echo "    mmsg dispatch reload_config      # mango keybinds"
 echo "    pkill -x waybar; waybar &        # restart the bar"
 echo
+echo "Optional SDDM login theme (needs root):"
+echo "    sudo ./sddm/install.sh"
+echo
 echo "If your username is not 'thanasis', fix the absolute paths in"
 echo "config/mango/config.conf, e.g.:"
 echo "    grep -rl /home/thanasis ~/.config/mango | xargs sed -i \"s|/home/thanasis|\$HOME|g\""

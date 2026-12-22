@@ -25,6 +25,7 @@ emoji picker.
 | `local/bin/mango-emoji` | Searchable emoji picker, copies to clipboard |
 | `local/bin/mango-wallpaper` | Wallpaper picker / random wallpaper via `swaybg` |
 | `share/mango-emoji/emoji.tsv` | Every fully-qualified Unicode emoji + name |
+| `sddm/` | WhiteSur-dark-herzane SDDM login theme (vendored) + installer |
 
 ## Keybinds
 
@@ -77,6 +78,21 @@ pkill -x waybar; waybar &       # restart the bar
 > Adjust them if your username is different:
 > `grep -rl /home/thanasis ~/.config/mango | xargs sed -i "s|/home/thanasis|$HOME|g"`
 
+## SDDM login theme
+
+The repo vendors [WhiteSur-dark-herzane](https://github.com/herzane52/WhiteSur-dark-herzane)
+(v1.0.2, GPL-3.0) in `sddm/WhiteSur-dark-herzane/`. It needs the KDE Plasma 6 QML
+modules from `plasma-workspace` and `plasma5support`; the installer adds them with
+pacman if they're missing.
+
+```bash
+sudo ./sddm/install.sh
+```
+
+This installs the theme to `/usr/share/sddm/themes/WhiteSur-dark-herzane` and
+selects it via `/etc/sddm.conf.d/zz-WhiteSur-dark-herzane.conf`. It takes effect at
+the next SDDM login screen. Uninstall with `sudo ./sddm/install.sh --uninstall`.
+
 ## Dependencies
 
 ```bash
@@ -101,6 +117,8 @@ Emoji render in colour through Noto Color Emoji + JetBrainsMono Nerd Font.
 - **Raycast-inspired rofi theme:** written for this repo on top of rofi's rasi format
 - **Screenshots/emoji:** built on `grim`, `slurp`, `swappy`, `wl-clipboard` and
   the Unicode [emoji-test.txt](https://unicode.org/Public/emoji/latest/emoji-test.txt) data
+- **SDDM theme:** [herzane52/WhiteSur-dark-herzane](https://github.com/herzane52/WhiteSur-dark-herzane),
+  split from [WhiteSur-kde](https://github.com/vinceliuice/WhiteSur-kde) (GPL-3.0)
 - Inspired by Raycast, Windows Snip & Sketch and the Win+Period emoji panel
 
 ## License
