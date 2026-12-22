@@ -201,7 +201,7 @@ Item {
                 notificationMessage: {
                     const parts = [];
                     if (keystateSource.data["Caps Lock"]["Locked"]) {
-                        parts.push(i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Caps Lock açık"));
+                        parts.push(i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Caps Lock is on"));
                     }
                     if (root.notificationMessage) {
                         parts.push(root.notificationMessage);
@@ -213,28 +213,28 @@ Item {
                 actionItems: [
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/suspend_primary.svgz"
-                        text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Suspend to RAM", "Uyut")
+                        text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Suspend to RAM", "Sleep")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: sddm.suspend()
                         enabled: sddm.canSuspend
                     },
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/restart_primary.svgz"
-                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Yeniden Başlat")
+                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Restart")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: sddm.reboot()
                         enabled: sddm.canReboot
                     },
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/shutdown_primary.svgz"
-                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Kapat")
+                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Shut Down")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: sddm.powerOff()
                         enabled: sddm.canPowerOff
                     },
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/switch_primary.svgz"
-                        text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "For switching to a username and password prompt", "Diğer…")
+                        text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "For switching to a username and password prompt", "Other…")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: mainStack.push(userPromptComponent)
                         enabled: true
@@ -332,7 +332,7 @@ Item {
                     }
                     Component.onCompleted: {
                         // as we can't bind inside ListElement
-                        setProperty(0, "name", i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Kullanıcı Adı ve Şifreyi Girin"));
+                        setProperty(0, "name", i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Type in Username and Password"));
                         setProperty(0, "icon", Qt.resolvedUrl("faces/.face.icon"))
                     }
                 }
@@ -346,28 +346,28 @@ Item {
                 actionItems: [
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/suspend_primary.svgz"
-                        text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Suspend to RAM", "Uyut")
+                        text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Suspend to RAM", "Sleep")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: sddm.suspend()
                         enabled: sddm.canSuspend
                     },
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/restart_primary.svgz"
-                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Yeniden Başlat")
+                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Restart")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: sddm.reboot()
                         enabled: sddm.canReboot
                     },
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/shutdown_primary.svgz"
-                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Kapat")
+                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Shut Down")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: sddm.powerOff()
                         enabled: sddm.canPowerOff
                     },
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur-dark-herzane/assets/switch_primary.svgz"
-                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Kullanıcıları Listele")
+                        text: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "List Users")
                         font.pointSize: parseInt(config.fontSize) + 1
                         onClicked: mainStack.pop()
                     }
@@ -442,7 +442,7 @@ Item {
             PlasmaComponents3.ToolButton {
                 id: virtualKeyboardButton
 
-                text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Button to show/hide virtual keyboard", "Sanal Klavye")
+                text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Button to show/hide virtual keyboard", "Virtual Keyboard")
                 font.pointSize: config.fontSize
                 icon.name: Keyboards.KWinVirtualKeyboard.visible ? "input-keyboard-virtual-on" : "input-keyboard-virtual-off"
                 onClicked: {
@@ -520,7 +520,7 @@ Item {
     Connections {
         target: sddm
         function onLoginFailed() {
-            notificationMessage = i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Giriş Başarısız")
+            notificationMessage = i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Login Failed")
             footer.enabled = true
             mainStack.enabled = true
             userListComponent.userList.opacity = 1

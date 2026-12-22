@@ -13,6 +13,7 @@ THEME_NAME="WhiteSur-dark-herzane"
 THEME_DIR="/usr/share/sddm/themes/${THEME_NAME}"
 CONFIG_DIR="/etc/sddm.conf.d"
 CONFIG_FILE="${CONFIG_DIR}/zz-${THEME_NAME}.conf"
+SDDM_CONF="/etc/sddm.conf"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 THEME_SRC="${SCRIPT_DIR}/${THEME_NAME}"
 
@@ -26,6 +27,8 @@ case "${1:-}" in
         rm -rf "${THEME_DIR}"
         rm -f "${CONFIG_FILE}"
         echo "Removed ${THEME_NAME} and its SDDM theme override."
+        echo "Note: the virtual keyboard stays disabled in ${SDDM_CONF}; set"
+        echo "InputMethod=qtvirtualkeyboard there to re-enable it."
         exit 0
         ;;
     "")
@@ -70,6 +73,18 @@ install -d -m 755 "${CONFIG_DIR}"
 printf '[Theme]\nCurrent=%s\n' "${THEME_NAME}" > "${CONFIG_FILE}"
 chmod 644 "${CONFIG_FILE}"
 
+# SDDM defaults to InputMethod=qtvirtualkeyboard, which pops up the on-screen
+# keyboard as soon as the login field gets focus. Set it empty so the theme
+# starts with a normal password prompt. /etc/sddm.conf has the highest config
+# priority, so a drop-in cannot override it.
+input_method_line="InputMethod= # disabled by the ${THEME_NAME} installer"
+if [[ -f "${SDDM_CONF}" ]] && grep -Eq '^[[:space:]]*InputMethod[[:space:]]*=' "${SDDM_CONF}"; then
+    sed -i -E "s|^[[:space:]]*InputMethod[[:space:]]*=.*|${input_method_line}|" "${SDDM_CONF}"
+else
+    printf '\n[General]\n%s\n' "${input_method_line}" >> "${SDDM_CONF}"
+fi
+
 echo "Installed and selected ${THEME_NAME}."
+echo "Disabled the on-screen virtual keyboard in ${SDDM_CONF}."
 echo "SDDM will use it the next time the login screen starts (after logout/reboot)."
 echo "Undo with: sudo $0 --uninstall"

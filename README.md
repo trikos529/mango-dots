@@ -90,8 +90,11 @@ sudo ./sddm/install.sh
 ```
 
 This installs the theme to `/usr/share/sddm/themes/WhiteSur-dark-herzane` and
-selects it via `/etc/sddm.conf.d/zz-WhiteSur-dark-herzane.conf`. It takes effect at
-the next SDDM login screen. Uninstall with `sudo ./sddm/install.sh --uninstall`.
+selects it via `/etc/sddm.conf.d/zz-WhiteSur-dark-herzane.conf`. It also sets
+`InputMethod=` in `/etc/sddm.conf` so SDDM does not pop up the on-screen virtual
+keyboard by default. The theme's UI strings are in English (the upstream theme
+had hardcoded Turkish strings). It takes effect at the next SDDM login screen.
+Uninstall with `sudo ./sddm/install.sh --uninstall`.
 
 ## Dependencies
 
